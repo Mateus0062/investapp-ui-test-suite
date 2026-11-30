@@ -13,3 +13,4 @@ screenshots/
 reports/
 playwright-report.html
 .coverage
+log_testes.txt
