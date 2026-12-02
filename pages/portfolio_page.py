@@ -90,6 +90,14 @@ class PortfolioPage(BasePage):
             total += self.converter_moeda_para_float(texto_celula)
         return round(total, 2)
 
+    def clicar_adicionar(self):
+        """Clica em 'Adicionar à Carteira' sem preencher o formulário."""
+        self.botao_adicionar.click()
+
+    def mensagem_validacao_quantidade(self) -> str:
+        """Mensagem de validação nativa do navegador no campo de quantidade (vazia se o campo for válido)."""
+        return self.input_quantidade.evaluate("campo => campo.validationMessage")
+
     def total_de_ativos_listados(self) -> int:
         """Retorna o número atual de registros na tabela da carteira ignorando a mensagem de vazio."""
         self.page.wait_for_selector("[data-testid='table-portfolio'] tbody", timeout=5000)
